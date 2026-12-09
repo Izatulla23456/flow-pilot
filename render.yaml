@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: flowpilot
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: ./data
+    # Чтобы схемы и ключи НЕ пропадали при перезапуске, нужен платный план и диск:
+    #   plan: starter
+    #   disk: { name: data, mountPath: /var/data, sizeGB: 1 }
+    #   и DATA_DIR=/var/data
